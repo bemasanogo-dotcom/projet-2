@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+/* 1. CHAÎNES DE CARACTÈRES */
+
+// Inverser une chaîne de caractères
+function reverseString(str) {
+  let result = "";
+
+  for (let i = str.length - 1; i >= 0; i--) {
+    result = result + str[i];
+  }
+
+  return result;
+}
+
+// Compter le nombre de caractères
+function countCharacters(str) {
+  let count = 0;
+
+  for (let i = 0; i < str.length; i++) {
+    count++;
+  }
+
+  return count;
+}
+
+// Mettre la première lettre de chaque mot en majuscule
+function capitalizeWords(sentence) {
+  let result = "";
+  let capitalize = true;
+
+  for (let i = 0; i < sentence.length; i++) {
+    let char = sentence[i];
+
+    if (capitalize && char !== " ") {
+      result += char.toUpperCase();
+      capitalize = false;
+    } else {
+      result += char;
+    }
+
+    if (char === " ") {
+      capitalize = true;
+    }
+  }
+
+  return result;
+}
+
+
+/* 2. TABLEAUX */
+
+// Trouver le maximum
+function findMax(arr) {
+  let max = arr[0];
+
+  for (let i = 1; i < arr.length; i++) {
+    if (arr[i] > max) {
+      max = arr[i];
+    }
+  }
+
+  return max;
+}
+
+// Trouver le minimum
+function findMin(arr) {
+  let min = arr[0];
+
+  for (let i = 1; i < arr.length; i++) {
+    if (arr[i] < min) {
+      min = arr[i];
+    }
+  }
+
+  return min;
+}
+
+// Somme des éléments du tableau
+function sumArray(arr) {
+  let sum = 0;
+
+  for (let i = 0; i < arr.length; i++) {
+    sum = sum + arr[i];
+  }
+
+  return sum;
+}
+
+// Filtrer un tableau (garder les nombres > 10)
+function filterArray(arr) {
+  let result = [];
+
+  for (let i = 0; i < arr.length; i++) {
+    if (arr[i] > 10) {
+      result.push(arr[i]);
+    }
+  }
+
+  return result;
+}
+
+
+/* 3. MATHÉMATIQUES */
+
+// Factorielle
+function factorial(n) {
+  let result = 1;
+
+  for (let i = 1; i <= n; i++) {
+    result = result * i;
+  }
+
+  return result;
+}
+
+// Vérifier si un nombre est premier
+function isPrime(n) {
+  if (n <= 1) {
+    return false;
+  }
+
+  for (let i = 2; i < n; i++) {
+    if (n % i === 0) {
+      return false;
+    }
+  }
+
+  return true;
+}
+
+// Suite de Fibonacci
+function fibonacci(n) {
+  let suite = [];
+
+  if (n >= 1) suite.push(0);
+  if (n >= 2) suite.push(1);
+
+  for (let i = 2; i < n; i++) {
+    suite.push(suite[i - 1] + suite[i - 2]);
+  }
+
+  return suite;
+}
+
+
+/* 4. TESTS SIMPLES */
+
+console.log(reverseString("bonjour"));
+console.log(countCharacters("salut"));
+console.log(capitalizeWords("bonjour tout le monde"));
+
+console.log(findMax([3, 6, 2, 9]));
+console.log(findMin([3, 6, 2, 9]));
+console.log(sumArray([1, 2, 3, 4]));
+console.log(filterArray([5, 12, 8, 20]));
+
+console.log(factorial(5));
+console.log(isPrime(11));
+console.log(fibonacci(6));
+
+    </script>
+</body>
+</html>
